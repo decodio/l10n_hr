@@ -6,8 +6,13 @@
         <field name="model">account.invoice</field>
         <field name="inherit_id" ref="account.invoice_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']/tree" position="attributes">
+                <attribute name="decoration-danger">l10n_hr_kpd_warning != False</attribute>
+            </xpath>
             <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='product_id']" position="after">
-                <field name="l10n_hr_kpd_id"/>
+                <field name="l10n_hr_kpd_id" context="{'l10n_hr_kpd_date': l10n_hr_kpd_reference_date}"/>
+                <field name="l10n_hr_kpd_reference_date" invisible="1"/>
+                <field name="l10n_hr_kpd_warning"/>
             </xpath>
         </field>
     </record>
